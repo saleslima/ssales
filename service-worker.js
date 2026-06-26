@@ -1,4 +1,4 @@
-const CACHE_NAME = "simulado-producao-textual-v2";
+const CACHE_NAME = "simulado-producao-textual-v3";
 const APP_SHELL = [
   "./",
   "./index.html",
