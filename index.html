@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#8b1e3f">
+  <meta name="description" content="Simulado interativo de Produção Textual com explicações, resultado final e instalação como aplicativo.">
+  <title>Simulado de Produção Textual</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand" aria-label="Simulado de Produção Textual">
+        <img src="./icons/icon-192.png" alt="Coração" class="brand-icon">
+        <div>
+          <p class="eyebrow">Simulado interativo</p>
+          <h1>Produção Textual</h1>
+        </div>
+      </div>
+      <button id="installButton" class="install-button" type="button">
+        <span aria-hidden="true">⬇</span>
+        Instalar aplicativo
+      </button>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="hero-card" aria-labelledby="introTitle">
+      <div>
+        <p class="eyebrow">Aulas organizadas em sequência</p>
+        <h2 id="introTitle">Teste seus conhecimentos</h2>
+        <p>Responda todas as questões. Ao escolher uma alternativa, você verá imediatamente por que ela está correta ou incorreta. Depois, clique em <strong>Ver resultado</strong>.</p>
+      </div>
+      <div class="hero-stats" aria-label="Informações do teste">
+        <div><strong id="questionCount">0</strong><span>questões</span></div>
+        <div><strong>6</strong><span>módulos</span></div>
+        <div><strong>100%</strong><span>responsivo</span></div>
+      </div>
+    </section>
+
+    <section class="progress-panel" aria-label="Progresso do teste">
+      <div class="progress-copy">
+        <span>Progresso</span>
+        <strong id="progressText">0 de 0 respondidas</strong>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </section>
+
+    <form id="quizForm" novalidate>
+      <div id="quizContainer"></div>
+
+      <section class="submit-panel">
+        <p id="submitHint">Responda todas as questões para liberar o resultado.</p>
+        <button id="resultButton" class="primary-button" type="submit" disabled>Ver resultado</button>
+      </section>
+    </form>
+
+    <section id="resultSection" class="result-section" hidden aria-live="polite"></section>
+  </main>
+
+  <dialog id="installDialog" class="install-dialog">
+    <div class="dialog-header">
+      <div>
+        <p class="eyebrow">Instalação</p>
+        <h2>Instalar no celular</h2>
+      </div>
+      <button id="closeInstallDialog" class="icon-button" type="button" aria-label="Fechar">×</button>
+    </div>
+    <div id="installInstructions"></div>
+  </dialog>
+
+  <noscript>
+    <div class="noscript">Ative o JavaScript para utilizar o simulado.</div>
+  </noscript>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
